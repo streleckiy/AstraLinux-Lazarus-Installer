@@ -10,7 +10,7 @@ printf "\n${CYAN}Подготовка к удалению Lazarus...${NOCOLOR}\n
 sudo apt update
 sudo dpkg --configure -a
 sudo apt --fix-broken install
-sudo apt upgrade
+sudo apt-get dist-upgrade
 
 printf "\n${CYAN}Команда: sudo apt-get purge fpc-laz${NOCOLOR}\n"
 sudo apt-get purge fpc-laz

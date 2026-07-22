@@ -17,8 +17,8 @@ sudo apt --fix-broken install
 printf "\n${CYAN}Очистка от лишних файлов (если они имеются)...${NOCOLOR}\n"
 sudo apt-get autoremove
 
-printf "\n${CYAN}Обновление пакетов (upgrade)${NOCOLOR}\n"
-sudo apt upgrade
+printf "\n${CYAN}Обновление пакетов (dist-upgrade)${NOCOLOR}\n"
+sudo apt-get dist-upgrade
 
 printf "\n${CYAN}Установка fpc-laz...${NOCOLOR}\n"
 sudo dpkg -i fpc-laz_3.2.2-210709_amd64.deb
@@ -33,14 +33,14 @@ printf "\n${CYAN}Подготовка к установке Lazarus...${NOCOLOR}
 sudo apt update
 sudo dpkg --configure -a
 sudo apt --fix-broken install
-sudo apt upgrade
+sudo apt-get dist-upgrade
 
 printf "\n${CYAN}Объединение файлов для установки пакета Lazarus...${NOCOLOR}\n"
-sudo cat lazarus-project/xaa lazarus-project/xab > lazarus-project/lazarus-project_3.4.0-0_amd64.deb
+sudo cat lazarus-project/xaa lazarus-project/xab > lazarus-project/lazarus-project_amd64.deb
 
 printf "\n${CYAN}Установка Lazarus...${NOCOLOR}\n"
-sudo dpkg -i lazarus-project/lazarus-project_3.4.0-0_amd64.deb
-rm lazarus-project/lazarus-project_3.4.0-0_amd64.deb
+sudo dpkg -i lazarus-project/lazarus-project_amd64.deb
+rm lazarus-project/lazarus-project_amd64.deb
 
 printf "\n${MSGCOLOR}Если во время выполнения установки Lazarus не произошло ошибок, то все успешно установлено.${NOCOLOR}\n"
 printf "\n${CYAN}Теперь Вы можете закрыть окно.${NOCOLOR}"
